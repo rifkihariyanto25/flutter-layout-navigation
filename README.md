@@ -1,6 +1,6 @@
-# tugastiga
+# tugas tiga flutter
 
-imembuat layout lanjut, memahami App lifecycle, menggunakan Navigation, dan membuat interaksi user pada aplikasi mobile
+membuat layout lanjut, memahami App lifecycle, menggunakan Navigation, dan membuat interaksi user pada aplikasi mobile
 
 ## Getting Started
 
