@@ -1,16 +1,36 @@
-# tugas tiga flutter
+# Flutter Layout and Navigation
 
-membuat layout lanjut, memahami App lifecycle, menggunakan Navigation, dan membuat interaksi user pada aplikasi mobile
+A Flutter app that extends the TOEFL results layout exercise with navigation between pages. It was an assignment for the Platform-Based Applications (ABP) course.
+
+## Features
+
+- TOEFL results and history page
+- Page navigation using `Navigator`
+- Swipeable Home, Email, and Profile pages using `PageView`
+- Bottom navigation synchronized with the active page
+
+## Tech Stack
+
+- Flutter (Dart SDK 2.18 up to, but not including, 3.0)
+
+## Project Structure
+
+| Path | Contents |
+|---|---|
+| `lib/main.dart` | Test results page |
+| `lib/page2.dart` | Swipeable pages and bottom navigation |
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+Prerequisites: Flutter with a compatible Dart SDK.
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+git clone https://github.com/rifkihariyanto25/Simple-Layout-3.git
+cd Simple-Layout-3
+flutter pub get
+flutter run
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Notes
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- All test data is sample data written directly in `lib/main.dart`.
