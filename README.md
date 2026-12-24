@@ -25,8 +25,8 @@ A Flutter app that extends the TOEFL results layout exercise with navigation bet
 Prerequisites: Flutter with a compatible Dart SDK.
 
 ```bash
-git clone https://github.com/rifkihariyanto25/Simple-Layout-3.git
-cd Simple-Layout-3
+git clone https://github.com/rifkihariyanto25/flutter-layout-navigation.git
+cd flutter-layout-navigation
 flutter pub get
 flutter run
 ```
