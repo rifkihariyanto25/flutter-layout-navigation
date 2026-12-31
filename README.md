@@ -2,7 +2,17 @@
 
 A Flutter app for recording TOEFL ITP practice results. It started in February 2025 as a layout and navigation assignment for the Platform-Based Applications (ABP) course, and has been developed into an app since December 2026.
 
-The app is in progress. A new design comes next.
+The app is in Indonesian. The design borrows from the answer sheets of paper-based tests: the form is printed in pink ink, and your scores are the pencil marks.
+
+| Home | Progress | Record a test | Dark mode |
+|---|---|---|---|
+| ![Home with the latest score marked on an answer sheet](docs/screenshots/beranda-light.png) | ![Score chart and the section to practise first](docs/screenshots/grafik-light.png) | ![Form with three scores and the total](docs/screenshots/catat-light.png) | ![Home in dark mode](docs/screenshots/beranda-dark.png) |
+
+The results in these screenshots are sample data.
+
+## Download
+
+Get the Android APK from the [latest release](https://github.com/rifkihariyanto25/flutter-layout-navigation/releases/latest).
 
 ## Features
 
@@ -11,6 +21,7 @@ The app is in progress. A new design comes next.
 - See, edit, and delete past results, with undo after deleting
 - Set a target score and an exam date; Home shows the points left and the days left
 - A chart of every total score, and the section with the lowest average over the last three tests
+- Light and dark mode, following the device
 - Everything is stored on the device only, without an account or a server
 
 ## Tech Stack
@@ -23,13 +34,15 @@ The app is in progress. A new design comes next.
 
 | Path | Contents |
 |---|---|
-| `lib/main.dart` | App, theme, and bottom navigation |
+| `lib/main.dart` | App and bottom navigation |
+| `lib/theme.dart` | Colors, fonts, and component styles |
 | `lib/test_result.dart` | Test result, score ranges, and total |
 | `lib/profile.dart` | Name, target score, and exam date |
 | `lib/app_store.dart` | Saving and loading results and the profile |
-| `lib/score_chart.dart` | Score chart |
+| `lib/widgets/` | Answer sheet, chart, and other shared parts |
 | `lib/pages/` | One file per page |
 | `test/` | Unit and widget tests |
+| `tool/screenshots_test.dart` | Creates the screenshots above |
 
 ## Getting Started
 
@@ -47,7 +60,20 @@ flutter analyze
 flutter test
 ```
 
-GitHub Actions runs both on every push and builds an Android APK, which is attached to each run as `catatan-toefl-apk`.
+GitHub Actions runs both on every push and builds an Android APK, which is attached to each run as `catatan-toefl-apk`. Pushing a tag such as `v1.0.0` publishes a release with the APK and `docs/release-notes.md`.
+
+To update the screenshots:
+
+```bash
+flutter test --update-goldens tool/screenshots_test.dart
+```
+
+## Credits
+
+- Score ranges: [ETS, TOEFL ITP test content](https://www.ets.org/toefl/itp/test-content.html)
+- Fonts: Archivo, [SIL Open Font License 1.1](assets/fonts/OFL.txt)
+
+TOEFL and TOEFL ITP are registered trademarks of ETS. This app is not made or endorsed by ETS.
 
 ## License
 
