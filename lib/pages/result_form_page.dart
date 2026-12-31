@@ -5,9 +5,12 @@ import '../result_store.dart';
 import '../test_result.dart';
 
 class ResultFormPage extends StatefulWidget {
-  const ResultFormPage({super.key, required this.store});
+  const ResultFormPage({super.key, required this.store, this.editing});
 
   final ResultStore store;
+
+  /// Catatan yang diubah, atau null untuk catatan baru.
+  final TestResult? editing;
 
   @override
   State<ResultFormPage> createState() => _ResultFormPageState();
@@ -15,10 +18,14 @@ class ResultFormPage extends StatefulWidget {
 
 class _ResultFormPageState extends State<ResultFormPage> {
   final _form = GlobalKey<FormState>();
-  final _scores = {
-    for (final section in Section.values) section: TextEditingController(),
+  late final _scores = {
+    for (final section in Section.values)
+      section: TextEditingController(
+        text: widget.editing?.scores[section]?.toString(),
+      ),
   };
-  DateTime _date = DateUtils.dateOnly(DateTime.now());
+  late DateTime _date =
+      widget.editing?.date ?? DateUtils.dateOnly(DateTime.now());
   bool _saving = false;
 
   @override
@@ -51,24 +58,73 @@ class _ResultFormPageState extends State<ResultFormPage> {
 
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
+    final result = _result!;
+    final editing = widget.editing;
+    await _run(
+      () => editing == null
+          ? widget.store.add(result)
+          : widget.store.replace(editing, result),
+    );
+  }
+
+  Future<void> _delete(TestResult result) async {
+    final messenger = ScaffoldMessenger.of(context);
+    if (!await _run(() => widget.store.remove(result))) return;
+    messenger.showSnackBar(
+      SnackBar(
+        content: const Text('Catatan dihapus.'),
+        persist: false,
+        duration: const Duration(seconds: 8),
+        action: SnackBarAction(
+          label: 'Batal',
+          onPressed: () async {
+            try {
+              await widget.store.add(result);
+            } catch (_) {
+              messenger.showSnackBar(
+                const SnackBar(content: Text('Gagal mengembalikan catatan.')),
+              );
+            }
+          },
+        ),
+      ),
+    );
+  }
+
+  /// Menutup halaman bila perubahan tersimpan. Bila gagal, isian tetap ada.
+  Future<bool> _run(Future<void> Function() change) async {
     setState(() => _saving = true);
     try {
-      await widget.store.add(_result!);
+      await change();
       if (mounted) Navigator.pop(context);
+      return true;
     } catch (_) {
-      if (!mounted) return;
-      setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Gagal menyimpan. Coba lagi.')),
-      );
+      if (mounted) {
+        setState(() => _saving = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Gagal menyimpan. Coba lagi.')),
+        );
+      }
+      return false;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final total = _result?.total;
+    final editing = widget.editing;
     return Scaffold(
-      appBar: AppBar(title: const Text('Catat tes')),
+      appBar: AppBar(
+        title: Text(editing == null ? 'Catat tes' : 'Ubah catatan'),
+        actions: [
+          if (editing != null)
+            IconButton(
+              onPressed: _saving ? null : () => _delete(editing),
+              icon: const Icon(Icons.delete_outline),
+              tooltip: 'Hapus catatan',
+            ),
+        ],
+      ),
       body: Form(
         key: _form,
         // Bukan ListView: kolom yang tergulir keluar layar harus tetap divalidasi
