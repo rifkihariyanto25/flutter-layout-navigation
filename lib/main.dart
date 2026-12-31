@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'pages/history_page.dart';
 import 'pages/home_page.dart';
+import 'pages/profile_page.dart';
 import 'pages/result_form_page.dart';
 import 'app_store.dart';
 
@@ -75,19 +76,23 @@ class _MainShellState extends State<MainShell> {
             children: [
               HomePage(store: widget.store),
               HistoryPage(store: widget.store),
+              ProfilePage(store: widget.store),
             ],
           ),
         ),
-        floatingActionButton: FloatingActionButton.extended(
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute<void>(
-              builder: (_) => ResultFormPage(store: widget.store),
-            ),
-          ),
-          icon: const Icon(Icons.add),
-          label: const Text('Catat tes'),
-        ),
+        // Di tab Profil tombol ini akan menutupi tombol Simpan
+        floatingActionButton: _tab == 2
+            ? null
+            : FloatingActionButton.extended(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => ResultFormPage(store: widget.store),
+                  ),
+                ),
+                icon: const Icon(Icons.add),
+                label: const Text('Catat tes'),
+              ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _tab,
           onDestinationSelected: (tab) => setState(() => _tab = tab),
@@ -98,6 +103,11 @@ class _MainShellState extends State<MainShell> {
               label: 'Beranda',
             ),
             NavigationDestination(icon: Icon(Icons.history), label: 'Riwayat'),
+            NavigationDestination(
+              icon: Icon(Icons.person_outline),
+              selectedIcon: Icon(Icons.person),
+              label: 'Profil',
+            ),
           ],
         ),
       ),

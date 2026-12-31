@@ -3,25 +3,43 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'profile.dart';
 import 'test_result.dart';
 
-/// Daftar hasil tes, terbaru di depan, disimpan di perangkat.
+/// Profil dan daftar hasil tes, terbaru di depan, disimpan di perangkat.
 class AppStore extends ChangeNotifier {
-  AppStore._(this._results);
+  AppStore._(this._results, this._profile);
 
   /// Gagal bila data tersimpan rusak, supaya tidak tertimpa daftar kosong.
   static Future<AppStore> open() async {
     final saved = await _prefs.getString(_key);
-    return AppStore._([
-      for (final item in jsonDecode(saved ?? '[]') as List)
-        TestResult.fromJson(item as Map<String, dynamic>),
-    ]);
+    final profile = await _prefs.getString(_profileKey);
+    return AppStore._(
+      [
+        for (final item in jsonDecode(saved ?? '[]') as List)
+          TestResult.fromJson(item as Map<String, dynamic>),
+      ],
+      profile == null
+          ? const Profile()
+          : Profile.fromJson(jsonDecode(profile) as Map<String, dynamic>),
+    );
   }
 
   static const _key = 'results';
+  static const _profileKey = 'profile';
   static SharedPreferencesAsync get _prefs => SharedPreferencesAsync();
 
   List<TestResult> _results;
+
+  Profile _profile;
+
+  Profile get profile => _profile;
+
+  Future<void> saveProfile(Profile profile) async {
+    await _prefs.setString(_profileKey, jsonEncode(profile));
+    _profile = profile;
+    notifyListeners();
+  }
 
   List<TestResult> get results => List.unmodifiable(_results);
 

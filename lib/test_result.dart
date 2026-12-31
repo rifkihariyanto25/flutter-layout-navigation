@@ -31,6 +31,9 @@ class TestResult {
     },
   );
 
+  static const minTotal = 310;
+  static const maxTotal = 677;
+
   final DateTime date;
   final Map<Section, int> scores;
 
