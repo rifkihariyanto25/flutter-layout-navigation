@@ -1,196 +1,126 @@
-import 'package:flutter/material.dart'
-;import 'page2.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'app_store.dart';
+import 'pages/history_page.dart';
+import 'pages/home_page.dart';
+import 'pages/profile_page.dart';
+import 'pages/progress_page.dart';
+import 'pages/result_form_page.dart';
+import 'theme.dart';
 
 void main() {
-  runApp(const MyApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(ToeflApp(store: AppStore.open()));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class ToeflApp extends StatelessWidget {
+  const ToeflApp({super.key, required this.store});
+
+  final Future<AppStore> store;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Layout part 1',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      home: const MyHomePage(title: 'Demo Layout part 1'),
+      title: 'Catatan TOEFL',
       debugShowCheckedModeBanner: false,
+      theme: appTheme(Brightness.light),
+      darkTheme: appTheme(Brightness.dark),
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: const [Locale('id')],
+      home: FutureBuilder(
+        future: store,
+        builder: (context, snapshot) {
+          if (snapshot.data case final store?) return MainShell(store: store);
+          return Scaffold(
+            body: Center(
+              child: snapshot.hasError
+                  ? const Padding(
+                      padding: EdgeInsets.all(24),
+                      child: Text(
+                        'Catatanmu tidak bisa dibaca. Datanya tidak dihapus. '
+                        'Tutup aplikasi, lalu buka lagi.',
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  : const CircularProgressIndicator(),
+            ),
+          );
+        },
+      ),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+class MainShell extends StatefulWidget {
+  const MainShell({super.key, required this.store});
 
-  final String title;
+  final AppStore store;
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
+  State<MainShell> createState() => _MainShellState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
-  final data = const [
-    {"tgl": "02/03/2022", "nilai": "150"},
-    {"tgl": "01/02/2022", "nilai": "140"},
-    {"tgl": "12/01/2022", "nilai": "170"},
-    {"tgl": "11/12/2021", "nilai": "110"},
-    {"tgl": "10/11/2021", "nilai": "180"},
-    {"tgl": "09/10/2021", "nilai": "190"},
-    {"tgl": "08/09/2021", "nilai": "160"},
-    {"tgl": "07/08/2021", "nilai": "155"},
-    {"tgl": "06/07/2021", "nilai": "145"},
-    {"tgl": "05/06/2021", "nilai": "140"},
-  ];
+class _MainShellState extends State<MainShell> {
+  int _tab = 0;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
-          child: Column(
+    return PopScope(
+      // Tombol kembali membawa ke Beranda dulu, baru menutup aplikasi
+      canPop: _tab == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(() => _tab = 0);
+      },
+      child: Scaffold(
+        // IndexedStack menjaga posisi gulir tiap tab
+        body: ListenableBuilder(
+          listenable: widget.store,
+          builder: (context, _) => IndexedStack(
+            index: _tab,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: const [
-                        Text("Welcome,",
-                            style: TextStyle(
-                              color: Color(0xFF7367F0),
-                              fontSize: 28,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.25,
-                            )),
-                        Text(
-                          "2211102150 - Rifki Aditya Hariyanto",
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xFF4B4B4B),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const CircleAvatar(
-                      radius: 20,
-                      // backgroundImage: AssetImage('assets/rifki.png'),
-                    ),
-                  ],
-                ),
+              HomePage(
+                store: widget.store,
+                onSetTarget: () => setState(() => _tab = 3),
               ),
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 35),
-                decoration: BoxDecoration(
-                  gradient:
-                  const LinearGradient(colors: [Color(0xFF4839EB), Color(0xFF7367F0)]),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const SizedBox(height: 20),
-                    Text(
-                      'Status tes TOEFL Anda:',
-                      style: TextStyle(color: Colors.white, fontSize: 14),
-                    ),
-                    const SizedBox(height: 8),
-                    Text("LULUS",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 28,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.25,
-                        )),
-                    const SizedBox(height: 20),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Listening\n       80',
-                            style: TextStyle(color: Colors.white, fontSize: 16),
-                          ),
-                          Text(
-                            'Structure\n       80',
-                            style: TextStyle(color: Colors.white, fontSize: 16),
-                          ),
-                          Text(
-                            'Reading\n      90',
-                            style: TextStyle(color: Colors.white, fontSize: 16),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                  ],
-                ),
-              ),
-              Container(
-                child: Text('Riwayat Tes',
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 28,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.25,
-                    )),
-              ),
-
-              Container(
-                height: 300,
-                child: ListView.builder(
-                  itemCount: data.length,
-                  itemBuilder: (context, index) {
-                    return Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Text(
-                              'Tanggal tes:\nNilai:',
-                              style: TextStyle(color: Colors.blue, fontSize: 20),
-                            ),
-                            Text(
-                              data[index]["tgl"]! + '\n' + data[index]["nilai"]!,
-                              style: TextStyle(color: Colors.blue, fontSize: 20),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 10)
-                      ],
-                    );
-                  },
-                ),
-              ),
-
-              Container(
-                  margin: EdgeInsets.symmetric(vertical: 30),
-                  child: InkWell(
-                      child: Text(
-                          'Go to Tutorial 11-1',
-                          style: TextStyle(
-                              color: Colors.indigo,
-                              fontSize: 26
-                          ) // TextStyle
-                      ), // Text
-                      onTap: () {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => const page2()
-                            )); // MaterialPageRoute
-                      }
-                  ) // InkWell
-              ), // Container
+              HistoryPage(store: widget.store),
+              ProgressPage(store: widget.store),
+              ProfilePage(store: widget.store),
             ],
           ),
+        ),
+        // Di tab Profil tombol ini akan menutupi tombol Simpan
+        floatingActionButton: _tab == 3
+            ? null
+            : FloatingActionButton.extended(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => ResultFormPage(store: widget.store),
+                  ),
+                ),
+                icon: const Icon(Icons.add),
+                label: const Text('Catat tes'),
+              ),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _tab,
+          onDestinationSelected: (tab) => setState(() => _tab = tab),
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: 'Beranda',
+            ),
+            NavigationDestination(icon: Icon(Icons.history), label: 'Riwayat'),
+            NavigationDestination(
+              icon: Icon(Icons.show_chart),
+              label: 'Grafik',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.person_outline),
+              selectedIcon: Icon(Icons.person),
+              label: 'Profil',
+            ),
+          ],
         ),
       ),
     );
