@@ -2,24 +2,54 @@ import 'package:material_ui/material_ui.dart';
 
 import 'pages/history_page.dart';
 import 'pages/home_page.dart';
+import 'pages/result_form_page.dart';
+import 'result_store.dart';
 
-void main() => runApp(const ToeflApp());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(ToeflApp(store: ResultStore.open()));
+}
 
 class ToeflApp extends StatelessWidget {
-  const ToeflApp({super.key});
+  const ToeflApp({super.key, required this.store});
+
+  final Future<ResultStore> store;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Catatan TOEFL',
       theme: ThemeData(colorSchemeSeed: const Color(0xFF4839EB)),
-      home: const MainShell(),
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: const [Locale('id')],
+      home: FutureBuilder(
+        future: store,
+        builder: (context, snapshot) {
+          if (snapshot.data case final store?) return MainShell(store: store);
+          return Scaffold(
+            body: Center(
+              child: snapshot.hasError
+                  ? const Padding(
+                      padding: EdgeInsets.all(24),
+                      child: Text(
+                        'Catatanmu tidak bisa dibaca. Datanya tidak dihapus. '
+                        'Tutup aplikasi, lalu buka lagi.',
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  : const CircularProgressIndicator(),
+            ),
+          );
+        },
+      ),
     );
   }
 }
 
 class MainShell extends StatefulWidget {
-  const MainShell({super.key});
+  const MainShell({super.key, required this.store});
+
+  final ResultStore store;
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -38,9 +68,25 @@ class _MainShellState extends State<MainShell> {
       },
       child: Scaffold(
         // IndexedStack menjaga posisi gulir tiap tab
-        body: IndexedStack(
-          index: _tab,
-          children: const [HomePage(), HistoryPage()],
+        body: ListenableBuilder(
+          listenable: widget.store,
+          builder: (context, _) => IndexedStack(
+            index: _tab,
+            children: [
+              HomePage(store: widget.store),
+              HistoryPage(store: widget.store),
+            ],
+          ),
+        ),
+        floatingActionButton: FloatingActionButton.extended(
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => ResultFormPage(store: widget.store),
+            ),
+          ),
+          icon: const Icon(Icons.add),
+          label: const Text('Catat tes'),
         ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _tab,
