@@ -74,7 +74,10 @@ class _MainShellState extends State<MainShell> {
           builder: (context, _) => IndexedStack(
             index: _tab,
             children: [
-              HomePage(store: widget.store),
+              HomePage(
+                store: widget.store,
+                onSetTarget: () => setState(() => _tab = 2),
+              ),
               HistoryPage(store: widget.store),
               ProfilePage(store: widget.store),
             ],
