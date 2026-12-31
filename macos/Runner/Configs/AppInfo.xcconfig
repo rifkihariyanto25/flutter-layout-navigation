@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = tugastiga
+PRODUCT_NAME = toefl_tracker
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.example.tugastiga
+PRODUCT_BUNDLE_IDENTIFIER = com.rifkihariyanto.toefltracker
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2025 com.example. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2025 Rifki Aditya Hariyanto. All rights reserved.

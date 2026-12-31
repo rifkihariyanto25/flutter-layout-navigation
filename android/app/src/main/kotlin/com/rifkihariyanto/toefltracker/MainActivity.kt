@@ -1,4 +1,4 @@
-package com.example.tugastiga
+package com.rifkihariyanto.toefltracker
 
 import io.flutter.embedding.android.FlutterActivity
 
