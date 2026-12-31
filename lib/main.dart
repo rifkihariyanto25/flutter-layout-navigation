@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_store.dart';
 import 'pages/history_page.dart';
 import 'pages/home_page.dart';
 import 'pages/profile_page.dart';
 import 'pages/progress_page.dart';
 import 'pages/result_form_page.dart';
-import 'app_store.dart';
+import 'theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,7 +22,9 @@ class ToeflApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Catatan TOEFL',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF4839EB)),
+      debugShowCheckedModeBanner: false,
+      theme: appTheme(Brightness.light),
+      darkTheme: appTheme(Brightness.dark),
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       supportedLocales: const [Locale('id')],
       home: FutureBuilder(

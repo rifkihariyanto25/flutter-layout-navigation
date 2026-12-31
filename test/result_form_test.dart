@@ -61,7 +61,7 @@ void main() {
       await fill('Reading', '53');
       await save();
       expect(store.results.single.total, 527);
-      expect(find.text('527'), findsOneWidget);
+      expect(find.bySemanticsLabel('Total skor 527'), findsOneWidget);
     });
   }
 }

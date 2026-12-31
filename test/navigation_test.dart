@@ -12,15 +12,15 @@ void main() {
         InMemorySharedPreferencesAsync.empty();
     await tester.pumpWidget(ToeflApp(store: AppStore.open()));
     await tester.pumpAndSettle();
-    expect(find.text('Belum ada hasil tes.'), findsOneWidget);
+    expect(find.text('Belum ada'), findsOneWidget);
 
     await tester.tap(find.text('Riwayat'));
     await tester.pumpAndSettle();
     expect(find.text('Riwayat masih kosong.'), findsOneWidget);
-    expect(find.text('Belum ada hasil tes.'), findsNothing);
+    expect(find.text('Belum ada'), findsNothing);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Belum ada hasil tes.'), findsOneWidget);
+    expect(find.text('Belum ada'), findsOneWidget);
   });
 }

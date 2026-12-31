@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_store.dart';
 import '../test_result.dart';
+import '../theme.dart';
+import '../widgets/paper.dart';
 
 class ResultFormPage extends StatefulWidget {
   const ResultFormPage({super.key, required this.store, this.editing});
@@ -146,13 +148,12 @@ class _ResultFormPageState extends State<ResultFormPage> {
               for (final MapEntry(key: section, value: controller)
                   in _scores.entries)
                 Padding(
-                  padding: const EdgeInsets.only(top: 16),
+                  padding: const EdgeInsets.only(top: 20),
                   child: TextFormField(
                     controller: controller,
                     decoration: InputDecoration(
                       labelText: section.label,
                       helperText: '${Section.min} sampai ${section.max}',
-                      border: const OutlineInputBorder(),
                     ),
                     keyboardType: TextInputType.number,
                     inputFormatters: [
@@ -171,11 +172,21 @@ class _ResultFormPageState extends State<ResultFormPage> {
                   ),
                 ),
               const SizedBox(height: 24),
-              Text(
-                total == null
-                    ? 'Isi ketiga nilai untuk melihat total.'
-                    : 'Total skor: $total',
-                style: Theme.of(context).textTheme.titleLarge,
+              Paper(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        total == null
+                            ? 'Isi ketiga nilai untuk melihat total.'
+                            : 'Total skor',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    if (total != null)
+                      Text('$total', style: scoreStyle.copyWith(fontSize: 32)),
+                  ],
+                ),
               ),
               const SizedBox(height: 24),
               FilledButton(

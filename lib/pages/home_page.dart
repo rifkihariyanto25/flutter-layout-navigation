@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app_store.dart';
+import '../widgets/paper.dart';
+import '../widgets/score_sheet.dart';
+import '../widgets/section_scores.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key, required this.store, required this.onSetTarget});
@@ -14,7 +17,53 @@ class HomePage extends StatelessWidget {
     final profile = store.profile;
     final target = profile.target;
     final days = profile.daysToExam(DateTime.now());
+    final dates = MaterialLocalizations.of(context);
     final text = Theme.of(context).textTheme;
+
+    final sheet = ScoreSheet(total: latest?.total);
+    final details = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (latest == null)
+          const _Field(
+            label: 'Skor terakhir',
+            value: 'Belum ada',
+            note: 'Catat tes pertamamu untuk mengisi lembar ini.',
+          )
+        else
+          _Field(
+            label: 'Tes terakhir',
+            value: dates.formatShortDate(latest.date),
+          ),
+        if (target == null)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton(
+              onPressed: onSetTarget,
+              child: const Text('Pasang target'),
+            ),
+          )
+        else
+          _Field(
+            label: 'Target',
+            value: '$target',
+            note: latest == null
+                ? null
+                : switch (target - latest.total) {
+                    > 0 && final gap => 'Kurang $gap poin lagi.',
+                    0 => 'Target tercapai.',
+                    final gap => 'Target tercapai, lebih ${-gap} poin.',
+                  },
+          ),
+        if (days != null && days >= 0)
+          _Field(
+            label: 'Ujian',
+            value: days == 0 ? 'Hari ini' : '$days hari lagi',
+            note: dates.formatShortDate(profile.examDate!),
+          ),
+      ],
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -22,58 +71,79 @@ class HomePage extends StatelessWidget {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
         children: [
-          if (days != null && days >= 0)
-            Card(
-              margin: const EdgeInsets.only(bottom: 24),
-              child: ListTile(
-                leading: const Icon(Icons.event),
-                title: Text(
-                  days == 0 ? 'Ujianmu hari ini' : '$days hari lagi ujian',
-                ),
-                subtitle: Text(
-                  MaterialLocalizations.of(context)
-                      .formatFullDate(profile.examDate!),
-                ),
-              ),
-            ),
-          if (latest == null)
-            const Text('Belum ada hasil tes.')
-          else ...[
-            Text('Skor terakhir', style: text.titleMedium),
-            Text('${latest.total}', style: text.displayLarge),
-            Text(MaterialLocalizations.of(context).formatFullDate(latest.date)),
-          ],
-          const SizedBox(height: 16),
-          if (target == null)
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: OutlinedButton(
-                onPressed: onSetTarget,
-                child: const Text('Pasang target skor'),
-              ),
-            )
-          else ...[
-            Text('Target $target', style: text.titleLarge),
-            if (latest != null)
-              Text(switch (target - latest.total) {
-                > 0 && final gap => 'Kurang $gap poin lagi.',
-                0 => 'Target tercapai.',
-                final gap => 'Target tercapai, lebih ${-gap} poin.',
-              }),
-          ],
+          Paper(
+            // Teks besar butuh lebar penuh, jadi rinciannya turun ke bawah lembar
+            child: MediaQuery.textScalerOf(context).scale(14) > 20
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Align(alignment: Alignment.centerLeft, child: sheet),
+                      const SizedBox(height: 24),
+                      details,
+                    ],
+                  )
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      sheet,
+                      const SizedBox(width: 20),
+                      Expanded(child: details),
+                    ],
+                  ),
+          ),
           if (latest != null) ...[
             const SizedBox(height: 16),
-            for (final MapEntry(key: section, value: score)
-                in latest.scores.entries)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(section.label),
-                trailing: Text('$score', style: text.titleLarge),
+            Paper(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Nilai per bagian', style: text.titleMedium),
+                  const SizedBox(height: 8),
+                  SectionScores(scores: latest.scores),
+                ],
               ),
+            ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Satu isian formulir: label, isi, garis bawah.
+class _Field extends StatelessWidget {
+  const _Field({required this.label, required this.value, this.note});
+
+  final String label;
+  final String value;
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final text = theme.textTheme;
+    return MergeSemantics(
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 16),
+        padding: const EdgeInsets.only(bottom: 10),
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(color: theme.colorScheme.outlineVariant),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              label,
+              style: text.bodySmall!.copyWith(color: theme.colorScheme.primary),
+            ),
+            Text(value, style: text.titleLarge),
+            if (note case final note?) Text(note, style: text.bodyMedium),
+          ],
+        ),
       ),
     );
   }

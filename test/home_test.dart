@@ -16,7 +16,7 @@ void main() {
     await tester.pumpWidget(ToeflApp(store: Future.value(store)));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Pasang target skor'));
+    await tester.tap(find.text('Pasang target'));
     await tester.pumpAndSettle();
     expect(find.text('Tanggal ujian'), findsOneWidget);
     await tester.tap(find.text('Beranda'));
@@ -42,7 +42,7 @@ void main() {
 
     await target(550);
     expect(find.text('Halo, Rifki'), findsOneWidget);
-    expect(find.text('10 hari lagi ujian'), findsOneWidget);
+    expect(find.text('10 hari lagi'), findsOneWidget);
     expect(find.text('Kurang 50 poin lagi.'), findsOneWidget);
     await target(500);
     expect(find.text('Target tercapai.'), findsOneWidget);

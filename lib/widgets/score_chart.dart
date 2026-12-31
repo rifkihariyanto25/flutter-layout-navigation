@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
-import 'test_result.dart';
+import '../test_result.dart';
 
 /// Grafik garis total skor dari waktu ke waktu. [results] urut dari terlama.
 class ScoreChart extends StatelessWidget {
@@ -16,6 +16,7 @@ class ScoreChart extends StatelessWidget {
     final theme = Theme.of(context);
     final dates = MaterialLocalizations.of(context);
     return Semantics(
+      container: true,
       label:
           'Grafik total skor. '
           '${results.map((r) => '${dates.formatShortDate(r.date)}: ${r.total}').join(', ')}.'
@@ -111,7 +112,7 @@ class _ScorePainter extends CustomPainter {
 
     if (target case final target?) {
       final paint = Paint()
-        ..color = colors.tertiary
+        ..color = colors.primary
         ..strokeWidth = 2;
       for (var x = area.left; x < area.right; x += 10) {
         canvas.drawLine(
@@ -120,20 +121,20 @@ class _ScorePainter extends CustomPainter {
           paint,
         );
       }
-      final label = _label('Target', color: colors.tertiary);
+      final label = _label('Target', color: colors.primary);
       label.paint(canvas, Offset(area.left + 4, y(target) - label.height - 2));
     }
 
     canvas.drawPath(
       Path()..addPolygon(points, false),
       Paint()
-        ..color = colors.primary
+        ..color = colors.onSurface
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3
         ..strokeJoin = StrokeJoin.round,
     );
     for (final point in points) {
-      canvas.drawCircle(point, 5, Paint()..color = colors.primary);
+      canvas.drawCircle(point, 5, Paint()..color = colors.onSurface);
     }
 
     final dateTop = area.bottom + 12;

@@ -75,13 +75,10 @@ class _ProfilePageState extends State<ProfilePage> {
             children: [
               TextFormField(
                 controller: _name,
-                decoration: const InputDecoration(
-                  labelText: 'Nama',
-                  border: OutlineInputBorder(),
-                ),
+                decoration: const InputDecoration(labelText: 'Nama'),
                 textCapitalization: TextCapitalization.words,
                 textInputAction: TextInputAction.next,
-                maxLength: 50,
+                inputFormatters: [LengthLimitingTextInputFormatter(50)],
               ),
               const SizedBox(height: 16),
               TextFormField(
@@ -90,7 +87,6 @@ class _ProfilePageState extends State<ProfilePage> {
                   labelText: 'Target skor',
                   helperText:
                       '${TestResult.minTotal} sampai ${TestResult.maxTotal}',
-                  border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.number,
                 inputFormatters: [
