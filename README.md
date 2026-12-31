@@ -60,7 +60,7 @@ flutter analyze
 flutter test
 ```
 
-GitHub Actions runs both on every push and builds an Android APK, which is attached to each run as `catatan-toefl-apk`. Pushing a tag such as `v1.0.0` publishes a release with the APK and `docs/release-notes.md`.
+GitHub Actions runs both on every push and builds an Android APK, which is attached to each run as `catatan-toefl-apk`. To publish a release with the APK and `docs/release-notes.md`, run the Release workflow from the Actions tab.
 
 To update the screenshots:
 

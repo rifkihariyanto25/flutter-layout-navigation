@@ -1,8 +1,12 @@
 name: Release
 
 on:
-  push:
-    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to publish
+        default: v1.0.0
+        required: true
 
 permissions:
   contents: write
@@ -25,7 +29,8 @@ jobs:
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk "catatan-toefl-$GITHUB_REF_NAME.apk"
-          gh release create "$GITHUB_REF_NAME" "catatan-toefl-$GITHUB_REF_NAME.apk" \
-            --title "Catatan TOEFL $GITHUB_REF_NAME" --notes-file docs/release-notes.md
+          cp build/app/outputs/flutter-apk/app-release.apk "catatan-toefl-$VERSION.apk"
+          gh release create "$VERSION" "catatan-toefl-$VERSION.apk" --target "$GITHUB_SHA" \
+            --title "Catatan TOEFL $VERSION" --notes-file docs/release-notes.md
