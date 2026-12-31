@@ -1,196 +1,58 @@
-import 'package:material_ui/material_ui.dart'
-;import 'page2.dart';
+import 'package:material_ui/material_ui.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+import 'pages/history_page.dart';
+import 'pages/home_page.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+void main() => runApp(const ToeflApp());
+
+class ToeflApp extends StatelessWidget {
+  const ToeflApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Layout part 1',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      home: const MyHomePage(title: 'Demo Layout part 1'),
-      debugShowCheckedModeBanner: false,
+      title: 'Catatan TOEFL',
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF4839EB)),
+      home: const MainShell(),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
+class MainShell extends StatefulWidget {
+  const MainShell({super.key});
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
+  State<MainShell> createState() => _MainShellState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
-  final data = const [
-    {"tgl": "02/03/2022", "nilai": "150"},
-    {"tgl": "01/02/2022", "nilai": "140"},
-    {"tgl": "12/01/2022", "nilai": "170"},
-    {"tgl": "11/12/2021", "nilai": "110"},
-    {"tgl": "10/11/2021", "nilai": "180"},
-    {"tgl": "09/10/2021", "nilai": "190"},
-    {"tgl": "08/09/2021", "nilai": "160"},
-    {"tgl": "07/08/2021", "nilai": "155"},
-    {"tgl": "06/07/2021", "nilai": "145"},
-    {"tgl": "05/06/2021", "nilai": "140"},
-  ];
+class _MainShellState extends State<MainShell> {
+  int _tab = 0;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
-          child: Column(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: const [
-                        Text("Welcome,",
-                            style: TextStyle(
-                              color: Color(0xFF7367F0),
-                              fontSize: 28,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.25,
-                            )),
-                        Text(
-                          "2211102150 - Rifki Aditya Hariyanto",
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xFF4B4B4B),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const CircleAvatar(
-                      radius: 20,
-                      // backgroundImage: AssetImage('assets/rifki.png'),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 35),
-                decoration: BoxDecoration(
-                  gradient:
-                  const LinearGradient(colors: [Color(0xFF4839EB), Color(0xFF7367F0)]),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const SizedBox(height: 20),
-                    Text(
-                      'Status tes TOEFL Anda:',
-                      style: TextStyle(color: Colors.white, fontSize: 14),
-                    ),
-                    const SizedBox(height: 8),
-                    Text("LULUS",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 28,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.25,
-                        )),
-                    const SizedBox(height: 20),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Listening\n       80',
-                            style: TextStyle(color: Colors.white, fontSize: 16),
-                          ),
-                          Text(
-                            'Structure\n       80',
-                            style: TextStyle(color: Colors.white, fontSize: 16),
-                          ),
-                          Text(
-                            'Reading\n      90',
-                            style: TextStyle(color: Colors.white, fontSize: 16),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                  ],
-                ),
-              ),
-              Container(
-                child: Text('Riwayat Tes',
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 28,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.25,
-                    )),
-              ),
-
-              Container(
-                height: 300,
-                child: ListView.builder(
-                  itemCount: data.length,
-                  itemBuilder: (context, index) {
-                    return Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Text(
-                              'Tanggal tes:\nNilai:',
-                              style: TextStyle(color: Colors.blue, fontSize: 20),
-                            ),
-                            Text(
-                              data[index]["tgl"]! + '\n' + data[index]["nilai"]!,
-                              style: TextStyle(color: Colors.blue, fontSize: 20),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 10)
-                      ],
-                    );
-                  },
-                ),
-              ),
-
-              Container(
-                  margin: EdgeInsets.symmetric(vertical: 30),
-                  child: InkWell(
-                      child: Text(
-                          'Go to Tutorial 11-1',
-                          style: TextStyle(
-                              color: Colors.indigo,
-                              fontSize: 26
-                          ) // TextStyle
-                      ), // Text
-                      onTap: () {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => const page2()
-                            )); // MaterialPageRoute
-                      }
-                  ) // InkWell
-              ), // Container
-            ],
-          ),
+    return PopScope(
+      // Tombol kembali membawa ke Beranda dulu, baru menutup aplikasi
+      canPop: _tab == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(() => _tab = 0);
+      },
+      child: Scaffold(
+        // IndexedStack menjaga posisi gulir tiap tab
+        body: IndexedStack(
+          index: _tab,
+          children: const [HomePage(), HistoryPage()],
+        ),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _tab,
+          onDestinationSelected: (tab) => setState(() => _tab = tab),
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: 'Beranda',
+            ),
+            NavigationDestination(icon: Icon(Icons.history), label: 'Riwayat'),
+          ],
         ),
       ),
     );
