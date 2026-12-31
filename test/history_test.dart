@@ -3,14 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:toefl_tracker/main.dart';
-import 'package:toefl_tracker/result_store.dart';
+import 'package:toefl_tracker/app_store.dart';
 import 'package:toefl_tracker/test_result.dart';
 
 void main() {
   testWidgets('mengubah, menghapus, dan membatalkan hapus', (tester) async {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
-    final store = await ResultStore.open();
+    final store = await AppStore.open();
     await store.add(
       TestResult(
         date: DateTime(2026, 5, 17),
@@ -43,6 +43,6 @@ void main() {
     await tester.tap(find.text('Batal'));
     await tester.pumpAndSettle();
     expect(find.text('17 Mei 2026'), findsOneWidget);
-    expect((await ResultStore.open()).results.single.total, 533);
+    expect((await AppStore.open()).results.single.total, 533);
   });
 }

@@ -1,13 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../result_store.dart';
+import '../app_store.dart';
 import '../test_result.dart';
 
 class ResultFormPage extends StatefulWidget {
   const ResultFormPage({super.key, required this.store, this.editing});
 
-  final ResultStore store;
+  final AppStore store;
 
   /// Catatan yang diubah, atau null untuk catatan baru.
   final TestResult? editing;

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:toefl_tracker/main.dart';
-import 'package:toefl_tracker/result_store.dart';
+import 'package:toefl_tracker/app_store.dart';
 
 void main() {
   setUp(
@@ -22,7 +22,7 @@ void main() {
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearAllTestValues);
 
-      final store = await ResultStore.open();
+      final store = await AppStore.open();
       await tester.pumpWidget(ToeflApp(store: Future.value(store)));
       await tester.pumpAndSettle();
       await tester.tap(find.byType(FloatingActionButton));

@@ -3,17 +3,17 @@ import 'package:material_ui/material_ui.dart';
 import 'pages/history_page.dart';
 import 'pages/home_page.dart';
 import 'pages/result_form_page.dart';
-import 'result_store.dart';
+import 'app_store.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(ToeflApp(store: ResultStore.open()));
+  runApp(ToeflApp(store: AppStore.open()));
 }
 
 class ToeflApp extends StatelessWidget {
   const ToeflApp({super.key, required this.store});
 
-  final Future<ResultStore> store;
+  final Future<AppStore> store;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +49,7 @@ class ToeflApp extends StatelessWidget {
 class MainShell extends StatefulWidget {
   const MainShell({super.key, required this.store});
 
-  final ResultStore store;
+  final AppStore store;
 
   @override
   State<MainShell> createState() => _MainShellState();

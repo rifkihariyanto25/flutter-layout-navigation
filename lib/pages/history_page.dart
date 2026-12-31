@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../result_store.dart';
+import '../app_store.dart';
 import 'result_form_page.dart';
 
 class HistoryPage extends StatelessWidget {
   const HistoryPage({super.key, required this.store});
 
-  final ResultStore store;
+  final AppStore store;
 
   @override
   Widget build(BuildContext context) {

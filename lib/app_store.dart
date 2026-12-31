@@ -6,13 +6,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'test_result.dart';
 
 /// Daftar hasil tes, terbaru di depan, disimpan di perangkat.
-class ResultStore extends ChangeNotifier {
-  ResultStore._(this._results);
+class AppStore extends ChangeNotifier {
+  AppStore._(this._results);
 
   /// Gagal bila data tersimpan rusak, supaya tidak tertimpa daftar kosong.
-  static Future<ResultStore> open() async {
+  static Future<AppStore> open() async {
     final saved = await _prefs.getString(_key);
-    return ResultStore._([
+    return AppStore._([
       for (final item in jsonDecode(saved ?? '[]') as List)
         TestResult.fromJson(item as Map<String, dynamic>),
     ]);

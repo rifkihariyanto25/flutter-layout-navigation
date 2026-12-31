@@ -23,7 +23,7 @@ The app is in progress. Score targets, a progress chart, and a new design come n
 |---|---|
 | `lib/main.dart` | App, theme, and bottom navigation |
 | `lib/test_result.dart` | Test result, score ranges, and total |
-| `lib/result_store.dart` | Saving and loading results |
+| `lib/app_store.dart` | Saving and loading results |
 | `lib/pages/` | One file per page |
 | `test/` | Unit and widget tests |
 

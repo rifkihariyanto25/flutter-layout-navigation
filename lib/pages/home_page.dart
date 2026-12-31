@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../result_store.dart';
+import '../app_store.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key, required this.store});
 
-  final ResultStore store;
+  final AppStore store;
 
   @override
   Widget build(BuildContext context) {
