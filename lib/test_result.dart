@@ -45,3 +45,20 @@ class TestResult {
     for (final section in Section.values) section.name: scores[section],
   };
 }
+
+/// Rata-rata tiap bagian. [results] tidak boleh kosong.
+Map<Section, double> averageScores(Iterable<TestResult> results) => {
+  for (final section in Section.values)
+    section:
+        results.map((r) => r.scores[section]!).reduce((a, b) => a + b) /
+        results.length,
+};
+
+/// Bagian dengan rata-rata terendah, bisa lebih dari satu bila seri.
+List<Section> weakestSections(Map<Section, double> averages) {
+  final lowest = averages.values.reduce((a, b) => a < b ? a : b);
+  return [
+    for (final entry in averages.entries)
+      if (entry.value == lowest) entry.key,
+  ];
+}

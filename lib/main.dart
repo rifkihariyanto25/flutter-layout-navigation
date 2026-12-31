@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'pages/history_page.dart';
 import 'pages/home_page.dart';
 import 'pages/profile_page.dart';
+import 'pages/progress_page.dart';
 import 'pages/result_form_page.dart';
 import 'app_store.dart';
 
@@ -76,15 +77,16 @@ class _MainShellState extends State<MainShell> {
             children: [
               HomePage(
                 store: widget.store,
-                onSetTarget: () => setState(() => _tab = 2),
+                onSetTarget: () => setState(() => _tab = 3),
               ),
               HistoryPage(store: widget.store),
+              ProgressPage(store: widget.store),
               ProfilePage(store: widget.store),
             ],
           ),
         ),
         // Di tab Profil tombol ini akan menutupi tombol Simpan
-        floatingActionButton: _tab == 2
+        floatingActionButton: _tab == 3
             ? null
             : FloatingActionButton.extended(
                 onPressed: () => Navigator.push(
@@ -106,6 +108,10 @@ class _MainShellState extends State<MainShell> {
               label: 'Beranda',
             ),
             NavigationDestination(icon: Icon(Icons.history), label: 'Riwayat'),
+            NavigationDestination(
+              icon: Icon(Icons.show_chart),
+              label: 'Grafik',
+            ),
             NavigationDestination(
               icon: Icon(Icons.person_outline),
               selectedIcon: Icon(Icons.person),
