@@ -19,7 +19,7 @@ class ResultStore extends ChangeNotifier {
   }
 
   static const _key = 'results';
-  static final _prefs = SharedPreferencesAsync();
+  static SharedPreferencesAsync get _prefs => SharedPreferencesAsync();
 
   List<TestResult> _results;
 
