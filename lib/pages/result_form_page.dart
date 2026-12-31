@@ -71,59 +71,63 @@ class _ResultFormPageState extends State<ResultFormPage> {
       appBar: AppBar(title: const Text('Catat tes')),
       body: Form(
         key: _form,
-        child: ListView(
+        // Bukan ListView: kolom yang tergulir keluar layar harus tetap divalidasi
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
-          children: [
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.calendar_today),
-              title: const Text('Tanggal tes'),
-              subtitle: Text(
-                MaterialLocalizations.of(context).formatFullDate(_date),
-              ),
-              trailing: const Icon(Icons.edit_outlined),
-              onTap: _pickDate,
-            ),
-            for (final MapEntry(key: section, value: controller)
-                in _scores.entries)
-              Padding(
-                padding: const EdgeInsets.only(top: 16),
-                child: TextFormField(
-                  controller: controller,
-                  decoration: InputDecoration(
-                    labelText: section.label,
-                    helperText: '${Section.min} sampai ${section.max}',
-                    border: const OutlineInputBorder(),
-                  ),
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(2),
-                  ],
-                  textInputAction: section == Section.values.last
-                      ? TextInputAction.done
-                      : TextInputAction.next,
-                  autovalidateMode: AutovalidateMode.onUnfocus,
-                  validator: (text) =>
-                      section.accepts(int.tryParse(text ?? '') ?? 0)
-                      ? null
-                      : 'Isi angka ${Section.min} sampai ${section.max}',
-                  onChanged: (_) => setState(() {}),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.calendar_today),
+                title: const Text('Tanggal tes'),
+                subtitle: Text(
+                  MaterialLocalizations.of(context).formatFullDate(_date),
                 ),
+                trailing: const Icon(Icons.edit_outlined),
+                onTap: _pickDate,
               ),
-            const SizedBox(height: 24),
-            Text(
-              total == null
-                  ? 'Isi ketiga nilai untuk melihat total.'
-                  : 'Total skor: $total',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: _saving ? null : _save,
-              child: const Text('Simpan'),
-            ),
-          ],
+              for (final MapEntry(key: section, value: controller)
+                  in _scores.entries)
+                Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: TextFormField(
+                    controller: controller,
+                    decoration: InputDecoration(
+                      labelText: section.label,
+                      helperText: '${Section.min} sampai ${section.max}',
+                      border: const OutlineInputBorder(),
+                    ),
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(2),
+                    ],
+                    textInputAction: section == Section.values.last
+                        ? TextInputAction.done
+                        : TextInputAction.next,
+                    autovalidateMode: AutovalidateMode.onUnfocus,
+                    validator: (text) =>
+                        section.accepts(int.tryParse(text ?? '') ?? 0)
+                        ? null
+                        : 'Isi angka ${Section.min} sampai ${section.max}',
+                    onChanged: (_) => setState(() {}),
+                  ),
+                ),
+              const SizedBox(height: 24),
+              Text(
+                total == null
+                    ? 'Isi ketiga nilai untuk melihat total.'
+                    : 'Total skor: $total',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 24),
+              FilledButton(
+                onPressed: _saving ? null : _save,
+                child: const Text('Simpan'),
+              ),
+            ],
+          ),
         ),
       ),
     );
