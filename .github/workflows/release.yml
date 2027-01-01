@@ -31,6 +31,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk "catatan-toefl-$VERSION.apk"
-          gh release create "$VERSION" "catatan-toefl-$VERSION.apk" --target "$GITHUB_SHA" \
-            --title "Catatan TOEFL $VERSION" --notes-file docs/release-notes.md
+          cp build/app/outputs/flutter-apk/app-release.apk "toefl-tracker-$VERSION.apk"
+          gh release create "$VERSION" "toefl-tracker-$VERSION.apk" --target "$GITHUB_SHA" \
+            --title "TOEFL Tracker $VERSION" --notes-file docs/release-notes.md

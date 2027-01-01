@@ -1,4 +1,4 @@
-# Catatan TOEFL
+# TOEFL Tracker
 
 A Flutter app for recording TOEFL ITP practice results. It started in February 2025 as a layout and navigation assignment for the Platform-Based Applications (ABP) course, and has been developed into an app since December 2026.
 
@@ -10,7 +10,7 @@ The app is in Indonesian. The design borrows from the answer sheets of paper-bas
 
 ## Download
 
-There is no release yet. Until then, an Android APK (`catatan-toefl-apk`) is attached to each run in the [Actions tab](https://github.com/rifkihariyanto25/flutter-toefl-tracker/actions). Downloading it requires a GitHub account.
+There is no release yet. Until then, an Android APK (`toefl-tracker-apk`) is attached to each run in the [Actions tab](https://github.com/rifkihariyanto25/flutter-toefl-tracker/actions). Downloading it requires a GitHub account.
 
 ## Features
 

@@ -67,7 +67,7 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          profile.name.isEmpty ? 'Catatan TOEFL' : 'Halo, ${profile.name}',
+          profile.name.isEmpty ? 'TOEFL Tracker' : 'Halo, ${profile.name}',
         ),
       ),
       body: ListView(

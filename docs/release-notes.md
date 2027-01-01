@@ -1,4 +1,4 @@
-First release of Catatan TOEFL, an app for recording TOEFL ITP Level 1 practice results. The app is in Indonesian.
+First release of TOEFL Tracker, an app for recording TOEFL ITP Level 1 practice results. The app is in Indonesian.
 
 - Record Listening, Structure, and Reading scores; the total is worked out for you
 - See, edit, and delete past results, with undo

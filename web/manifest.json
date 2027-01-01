@@ -1,6 +1,6 @@
 {
-    "name": "Catatan TOEFL",
-    "short_name": "Catatan TOEFL",
+    "name": "TOEFL Tracker",
+    "short_name": "TOEFL Tracker",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#B3124F",
