@@ -8,11 +8,9 @@ The app is in Indonesian. The design borrows from the answer sheets of paper-bas
 |---|---|---|---|
 | ![Home with the latest score marked on an answer sheet](docs/screenshots/beranda-light.png) | ![Score chart and the section to practise first](docs/screenshots/grafik-light.png) | ![Form with three scores and the total](docs/screenshots/catat-light.png) | ![Home in dark mode](docs/screenshots/beranda-dark.png) |
 
-The results in these screenshots are sample data.
-
 ## Download
 
-Get the Android APK from the [latest release](https://github.com/rifkihariyanto25/flutter-layout-navigation/releases/latest).
+There is no release yet. Until then, an Android APK (`catatan-toefl-apk`) is attached to each run in the [Actions tab](https://github.com/rifkihariyanto25/flutter-toefl-tracker/actions). Downloading it requires a GitHub account.
 
 ## Features
 
@@ -46,9 +44,11 @@ Get the Android APK from the [latest release](https://github.com/rifkihariyanto2
 
 ## Getting Started
 
+Prerequisites: Flutter 3.50 or later, and an emulator or a device.
+
 ```bash
-git clone https://github.com/rifkihariyanto25/flutter-layout-navigation.git
-cd flutter-layout-navigation
+git clone https://github.com/rifkihariyanto25/flutter-toefl-tracker.git
+cd flutter-toefl-tracker
 flutter pub get
 flutter run
 ```
@@ -60,7 +60,7 @@ flutter analyze
 flutter test
 ```
 
-GitHub Actions runs both on every push and builds an Android APK, which is attached to each run as `catatan-toefl-apk`. To publish a release with the APK and `docs/release-notes.md`, run the Release workflow from the Actions tab.
+GitHub Actions runs both on every push and builds the APK. To publish a release with the APK and `docs/release-notes.md`, run the Release workflow from the Actions tab.
 
 To update the screenshots:
 
@@ -68,12 +68,12 @@ To update the screenshots:
 flutter test --update-goldens tool/screenshots_test.dart
 ```
 
-## Credits
+## Notes
 
+- The results in the screenshots are sample data.
 - Score ranges: [ETS, TOEFL ITP test content](https://www.ets.org/toefl/itp/test-content.html)
 - Fonts: Archivo, [SIL Open Font License 1.1](assets/fonts/OFL.txt)
-
-TOEFL and TOEFL ITP are registered trademarks of ETS. This app is not made or endorsed by ETS.
+- TOEFL and TOEFL ITP are registered trademarks of ETS. This app is not made or endorsed by ETS.
 
 ## License
 
